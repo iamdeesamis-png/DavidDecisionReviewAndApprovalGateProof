@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "DavidDecisionReviewSealedRecord/1",
+  "type": "object",
+  "required": ["schema", "snapshot", "snapshot_digest", "ledger", "record_digest", "authentication", "execution_enabled"],
+  "properties": {
+    "schema": {"const": "DavidDecisionReviewSealedRecord/1"},
+    "snapshot": {"type": "object"},
+    "snapshot_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "ledger": {"type": "object"},
+    "record_digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "authentication": {"const": "NOT_VERIFIED_IN_THIS_LOCAL_MODEL"},
+    "execution_enabled": {"const": false}
+  },
+  "additionalProperties": false
+}

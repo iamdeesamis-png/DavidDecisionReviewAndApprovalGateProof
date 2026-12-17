@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "DavidDecisionQuestionnaire/1",
+  "type": "object",
+  "required": ["schema", "questions"],
+  "properties": {
+    "schema": {"const": "DavidDecisionQuestionnaire/1"},
+    "questions": {
+      "type": "object",
+      "minProperties": 10,
+      "maxProperties": 10,
+      "propertyNames": {"pattern": "^Q([1-9]|10)$"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["question", "required_evidence", "state", "answer", "answer_digest", "confirmed_by", "confirmed_at"],
+        "properties": {
+          "state": {"enum": ["UNANSWERED", "ANSWERED", "CONFIRMED"]},
+          "answer": {"type": ["object", "null"]},
+          "answer_digest": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "confirmed_by": {"type": ["string", "null"]},
+          "confirmed_at": {"type": ["string", "null"], "format": "date-time"}
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,63 @@
+Repo45: DavidDecisionReviewAndApprovalGateProof
+Test evidence record
+====================
+
+Environment:
+- Penguin / Linux workstation
+- Python 3 standard library only
+- Offline test run; no network, provider SDK, signup, account, or external service
+- Execution capability: NOT CREATED; execution_enabled=false
+
+Final test command:
+  .ci/run-tests.sh
+
+Observed result:
+  python3 -m compileall -q decisionproof tests : PASS
+  python3 -m unittest discover -s tests -v : PASS
+  Ran 62 tests
+  OK
+  python3 -m decisionproof live-evaluate : PASS
+  python3 -m decisionproof simulate : PASS
+
+Coverage:
+- 10-question schema, blank defaults, answer bounds, invalid values and secret-marker rejection
+- Per-question UNANSWERED -> ANSWERED -> CONFIRMED transitions
+- Contradictory downstream approval claims rejected
+- Four-gate ordering and skip prevention
+- Exact wording and scope-digest validation
+- Muse/David dual-gate separation and negative forged-actor/phrase cases
+- 24-hour cooling-off rule and backdated-evidence rejection
+- Revocation and execution-disabled invariants
+- Hash-chain integrity, tamper, reorder and head-mismatch detection
+- Sealed review record verification and tamper detection
+- Deterministic malformed-input, unknown-gate and digest-mutation fuzz loops
+- CLI live and synthetic simulation integration checks
+
+Synthetic simulation:
+  decision=PASS_DECISION_RECORD_ONLY
+  question fixtures=10/10
+  David answers created=false
+  David approvals created=false
+  Muse checkpoint created=false
+  signatures created=false
+  provider selected=false
+  provider connected=false
+  side_effects=NONE
+  sealed record verification=PASS
+
+Live evaluation:
+  questions answered=0/10
+  questions confirmed=0/10
+  David approval gates=0/4
+  Muse checkpoint=MISSING
+  ceremony=NO_GO_UNCHANGED
+  production=BLOCKED_L0
+  provider selection=NONE
+  provider connection=PROHIBITED_BY_CURRENT_SCOPE
+  execution_enabled=false
+
+Limitations:
+- Actor labels are not cryptographic identity authentication.
+- No real David answer, approval, signature or Muse checkpoint was supplied or created.
+- No provider was selected or connected.
+- This is local decision-record verification only; it does not authorize external action.
